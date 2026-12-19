@@ -41,6 +41,10 @@
   }
 }
 
+html {
+  scroll-padding-bottom: 80px;
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -199,7 +203,7 @@ section[id] {
 }
 
 .footer-inner {
-  padding-block: 40px;
+  padding-block: 40px 88px;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -1053,6 +1057,40 @@ section[id] {
   margin-top: 32px;
 }
 
+.back-to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ink-on-dark);
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(23, 33, 43, 0.22);
+}
+
+.back-to-top:hover {
+  background: #253444;
+  color: var(--ink-on-dark);
+}
+
+.back-to-top.js-enhanced:not(.is-visible) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .back-to-top {
+    transition: opacity 0.18s ease, visibility 0.18s ease, background-color 0.15s ease;
+  }
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 859px) {
   .navrow {
@@ -1060,6 +1098,11 @@ section[id] {
     width: 100%;
     justify-content: flex-start;
     gap: 4px 16px;
+  }
+
+  .contact-form,
+  .prose-card {
+    margin-right: 56px;
   }
 }
 
@@ -1152,7 +1195,8 @@ section[id] {
   .workflow-card,
   .contact-form,
   .field-input,
-  .human-badge {
+  .human-badge,
+  .back-to-top {
     border: 2px solid ButtonText;
     forced-color-adjust: auto;
   }
@@ -1194,7 +1238,8 @@ section[id] {
   .skip,
   .workflow-controls,
   .btn-header,
-  .hero-actions {
+  .hero-actions,
+  .back-to-top {
     display: none;
   }
 

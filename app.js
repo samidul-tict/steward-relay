@@ -439,9 +439,46 @@
     });
   }
 
+  function initBackToTop() {
+    var link = document.querySelector('.back-to-top');
+    if (!link) return;
+
+    var threshold = 400;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    link.classList.add('js-enhanced');
+
+    function updateVisibility() {
+      var visible = window.scrollY > threshold;
+      link.classList.toggle('is-visible', visible);
+      if (visible) {
+        link.removeAttribute('tabindex');
+      } else {
+        link.setAttribute('tabindex', '-1');
+      }
+    }
+
+    link.addEventListener('click', function (event) {
+      var target = document.getElementById('top') || document.getElementById('main');
+      event.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: reduceMotion.matches ? 'auto' : 'smooth'
+      });
+      if (target) {
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+    });
+
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initYear();
     initWorkflow();
     initForm();
+    initBackToTop();
   });
 })();
