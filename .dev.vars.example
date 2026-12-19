@@ -1,0 +1,15 @@
+# Copy to `.dev.vars` for local `wrangler pages dev .` testing (never commit `.dev.vars`).
+# In production, set these in Cloudflare Pages -> Settings -> Variables and Secrets.
+
+RESEND_API_KEY=re_your_api_key_here
+CONTACT_TO_EMAIL=contact@stewardrelay.com
+
+# Verify `stewardrelay.com` in Resend before using this in production.
+# For initial sandbox testing, Resend allows `onboarding@resend.dev` when sending to your Resend account email.
+CONTACT_FROM_EMAIL=Steward Relay <notifications@stewardrelay.com>
+
+# Optional comma-separated extra origins allowed to POST to /api/contact.
+# ALLOWED_ORIGINS=https://stewardrelay.com,https://www.stewardrelay.com
+
+# Future PostgreSQL connection (not used yet):
+# DATABASE_URL=postgres://user:password@host/dbname?sslmode=require
