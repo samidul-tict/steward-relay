@@ -439,12 +439,46 @@
     });
   }
 
+  function clearSectionHash() {
+    if (!window.location.hash) return;
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+
+  function scrollToPageTop() {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var target = document.getElementById('top') || document.getElementById('main');
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion.matches ? 'auto' : 'smooth'
+    });
+    if (target) {
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    }
+  }
+
+  function isHomePath() {
+    var path = window.location.pathname;
+    return path === '/' || path === '/index.html';
+  }
+
+  function initHomeLogo() {
+    var brand = document.querySelector('.site-header .brand');
+    if (!brand) return;
+
+    brand.addEventListener('click', function (event) {
+      if (!isHomePath()) return;
+      event.preventDefault();
+      clearSectionHash();
+      scrollToPageTop();
+    });
+  }
+
   function initBackToTop() {
     var link = document.querySelector('.back-to-top');
     if (!link) return;
 
     var threshold = 400;
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     link.classList.add('js-enhanced');
 
@@ -459,16 +493,9 @@
     }
 
     link.addEventListener('click', function (event) {
-      var target = document.getElementById('top') || document.getElementById('main');
       event.preventDefault();
-      window.scrollTo({
-        top: 0,
-        behavior: reduceMotion.matches ? 'auto' : 'smooth'
-      });
-      if (target) {
-        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-        target.focus({ preventScroll: true });
-      }
+      clearSectionHash();
+      scrollToPageTop();
     });
 
     updateVisibility();
@@ -479,6 +506,7 @@
     initYear();
     initWorkflow();
     initForm();
+    initHomeLogo();
     initBackToTop();
   });
 })();
