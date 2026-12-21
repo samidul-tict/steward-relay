@@ -474,6 +474,64 @@
     });
   }
 
+  function initNav() {
+    var header = document.querySelector('.site-header');
+    var toggle = document.querySelector('.nav-toggle');
+    var menu = document.getElementById('site-menu');
+    if (!header || !toggle || !menu) return;
+
+    document.documentElement.classList.add('js-nav');
+
+    var main = document.getElementById('main');
+    var footer = document.querySelector('.site-footer');
+    var mobileQuery = window.matchMedia('(max-width: 859px)');
+
+    function isOpen() {
+      return toggle.getAttribute('aria-expanded') === 'true';
+    }
+
+    function setOpen(open) {
+      var mobile = mobileQuery.matches;
+      var next = Boolean(open && mobile);
+      toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+      toggle.setAttribute('aria-label', next ? 'Close menu' : 'Open menu');
+      menu.classList.toggle('is-open', next);
+      document.body.classList.toggle('menu-open', next);
+      if (main) main.inert = next;
+      if (footer) footer.inert = next;
+      if (next) {
+        var firstLink = menu.querySelector('a');
+        if (firstLink) firstLink.focus();
+      }
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(!isOpen());
+    });
+
+    menu.addEventListener('click', function (event) {
+      var link = event.target.closest('a');
+      if (link) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    function syncViewport() {
+      if (!mobileQuery.matches) setOpen(false);
+    }
+
+    if (typeof mobileQuery.addEventListener === 'function') {
+      mobileQuery.addEventListener('change', syncViewport);
+    } else if (typeof mobileQuery.addListener === 'function') {
+      mobileQuery.addListener(syncViewport);
+    }
+  }
+
   function initBackToTop() {
     var link = document.querySelector('.back-to-top');
     if (!link) return;
@@ -504,6 +562,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initYear();
+    initNav();
     initWorkflow();
     initForm();
     initHomeLogo();

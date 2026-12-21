@@ -10,7 +10,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#17212B">
+  <meta name="theme-color" content="#F8F3E9">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Steward Relay">
   <meta property="og:locale" content="en_US">
@@ -60,18 +60,29 @@
         <img src="/favicon.svg" alt="" width="40" height="40" decoding="async">
         <span class="brand-name">Steward Relay</span>
       </a>
-      <nav aria-label="Main" class="navrow">
-        <a class="navlink" href="#services">Services</a>
-        <a class="navlink" href="#process">Our process</a>
-        <a class="navlink" href="#approach">Why us</a>
-        <a class="navlink" href="#contact">Contact</a>
-      </nav>
-      <a href="#contact" class="btn btn-primary btn-header">Schedule a consultation</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <div class="header-menu" id="site-menu">
+        <nav aria-label="Main" class="navrow">
+          <a class="navlink" href="#services">Services</a>
+          <a class="navlink" href="#process">Our process</a>
+          <a class="navlink" href="#approach">Why us</a>
+          <a class="navlink" href="#contact">Contact</a>
+        </nav>
+        <a href="#contact" class="btn btn-primary btn-header">Schedule a consultation</a>
+        <nav class="nav-menu-legal" aria-label="Policies">
+          <a class="navlink" href="/privacy.html">Privacy policy</a>
+          <a class="navlink" href="/terms.html">Terms and conditions</a>
+          <a class="navlink" href="/cookies.html">Cookies</a>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section id="top" aria-labelledby="hero-title" class="container hero">
+      <p class="hero-eyebrow">Software development · Midland, NC</p>
       <h1 id="hero-title" class="hero-title">Agentic workflows and cloud infrastructure for growing businesses.</h1>
       <p class="hero-lead">Steward Relay is a software development company that designs, builds and supports AI-driven workflows and secure cloud environments. Repetitive work gets automated, and your team stays in control of every decision that matters.</p>
       <div class="hero-actions">
@@ -314,7 +325,7 @@
             <span id="f-msg-err" class="field-error"></span>
           </label>
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-          <p id="msg-hint" class="form-hint">Please avoid including sensitive financial details such as account numbers or SSNs. See our <a href="/privacy.html">privacy notice</a>.</p>
+          <p id="msg-hint" class="form-hint">Please avoid including sensitive financial details such as account numbers or SSNs. See our <a href="/privacy.html">privacy policy</a> and <a href="/terms.html">terms and conditions</a>.</p>
           <button type="submit" id="contact-submit" class="btn btn-dark">Send request</button>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -336,7 +347,11 @@
         <a class="navlink" href="#process">Our process</a>
         <a class="navlink" href="#approach">Why us</a>
         <a class="navlink" href="#contact">Contact</a>
-        <a class="navlink" href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-legal" aria-label="Policies">
+        <a class="navlink" href="/privacy.html">Privacy policy</a>
+        <a class="navlink" href="/terms.html">Terms and conditions</a>
+        <a class="navlink" href="/cookies.html">Cookies</a>
       </nav>
       <p class="footer-copy">© <span class="js-year">2026</span> Steward Relay, operated by The I.T. Guys LLC. All rights reserved.</p>
     </div>

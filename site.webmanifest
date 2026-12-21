@@ -4,8 +4,8 @@
   "description": "Software development, agentic AI workflows and secure cloud solutions.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#EEF1F4",
-  "theme_color": "#17212B",
+  "background_color": "#F8F3E9",
+  "theme_color": "#F8F3E9",
   "icons": [
     {
       "src": "/favicon.svg",
